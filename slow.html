@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Lenguaje Slow + Documentación</title>
+<style>
+  body {
+    font-family: monospace;
+    background: #222;
+    color: #eee;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+  textarea {
+    width: 100%;
+    height: 200px;
+    background: #333;
+    color: #eee;
+    border: none;
+    padding: 10px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    resize: vertical;
+    white-space: pre;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background: #4caf50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+  }
+  pre {
+    background: #111;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 20px;
+    min-height: 150px;
+    white-space: pre-wrap;
+    box-sizing: border-box;
+  }
+  h1, h2, h3 {
+    color: #4caf50;
+  }
+  section {
+    margin-top: 40px;
+    border-top: 2px solid #4caf50;
+    padding-top: 20px;
+  }
+  code {
+    background: #333;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #4caf50;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background: #2e7d32;
+  }
+</style>
+</head>
+<body>
+
+<h1>Lenguaje Slow</h1>
+
+<textarea id="codigo" placeholder="Ejemplo:
+LET a = 2
+LET b = 3
+PRINT a ^ b + (5 * 2)
+"></textarea>
+<button onclick="ejecutar()">Ejecutar</button>
+
+<pre id="salida"></pre>
+
+<section>
+  <h2>¿Qué es Slow?</h2>
+  <p><strong>Slow</strong> es un mini lenguaje matemático sencillo para hacer cálculos con variables, operaciones básicas y potencias.</p>
+
+  <h3>Cómo funciona Slow</h3>
+  <p>Slow ejecuta línea por línea instrucciones simples, permitiendo:</p>
+  <ul>
+    <li>Declarar variables con <code>LET</code></li>
+    <li>Imprimir resultados con <code>PRINT</code></li>
+    <li>Realizar cálculos con operadores matemáticos comunes y potencias</li>
+  </ul>
+
+  <h3>Sintaxis básica</h3>
+  <h4>Declarar variables</h4>
+  <pre><code>LET nombre = expresión</code></pre>
+  <p>
+    - <code>nombre</code> es un identificador válido (letras, números y guiones bajos, empezando con letra o guion bajo).<br>
+    - <code>expresión</code> es una expresión matemática con números, variables y operadores (<code>+ - * / ^</code> y paréntesis).
+  </p>
+  <p>Ejemplo:</p>
+  <pre><code>LET a = 10
+LET b = 3 + 5
+LET c = a ^ 2 + (b * 4)</code></pre>
+
+  <h4>Imprimir resultados</h4>
+  <pre><code>PRINT expresión</code></pre>
+  <p>Imprime el valor calculado de la expresión matemática.</p>
+  <p>Ejemplo:</p>
+  <pre><code>PRINT a + b
+PRINT c / 2
+PRINT 2 ^ 3</code></pre>
+
+  <h3>Operadores soportados</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>+</td><td>Suma</td><td>2 + 3</td><td>5</td></tr>
+      <tr><td>-</td><td>Resta</td><td>5 - 1</td><td>4</td></tr>
+      <tr><td>*</td><td>Multiplicación</td><td>4 * 3</td><td>12</td></tr>
+      <tr><td>/</td><td>División</td><td>10 / 2</td><td>5</td></tr>
+      <tr><td>^</td><td>Potencia</td><td>2 ^ 3</td><td>8</td></tr>
+      <tr><td>()</td><td>Paréntesis</td><td>(2 + 3) * 4</td><td>20</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ejemplo completo</h3>
+  <pre><code>LET x = 2
+LET y = 3
+LET resultado = x ^ y + (x * y)
+PRINT resultado</code></pre>
+  <p><strong>Salida esperada:</strong></p>
+  <pre><code>14</code></pre>
+
+  <h3>Reglas y limitaciones</h3>
+  <ul>
+    <li>Las variables deben ser declaradas antes de usarse.</li>
+    <li>Las expresiones deben estar bien formadas (paréntesis balanceados).</li>
+    <li>Solo se admiten números reales (enteros y decimales).</li>
+    <li>No hay soporte para cadenas de texto ni funciones avanzadas (por ahora).</li>
+    <li>Los operadores siguen la precedencia matemática normal (<code>^</code> tiene mayor prioridad, seguido de <code>*</code> y <code>/</code>, luego <code>+</code> y <code>-</code>).</li>
+  </ul>
+
+  <h3>Cómo ejecutar Slow</h3>
+  <ol>
+    <li>Escribe tu código en el área de texto siguiendo la sintaxis.</li>
+    <li>Usa <code>LET</code> para declarar variables y asignar valores.</li>
+    <li>Usa <code>PRINT</code> para mostrar resultados.</li>
+    <li>Haz clic en el botón <strong>Ejecutar</strong> para ver la salida.</li>
+  </ol>
+
+  <h3>¿Quieres más?</h3>
+  <p>Puedo ayudarte a agregar ciclos, condiciones y funciones para hacer Slow más poderoso.</p>
+</section>
+
+<section>
+  <h2>Créditos</h2>
+  <p>Lenguaje Slow creado por <strong>Luis Eduardo Ksks</strong>.</p>
+</section>
+
+<script>
+  const variables = {};
+
+  const prioridad = {
+    '^': 4,
+    '*': 3,
+    '/': 3,
+    '+': 2,
+    '-': 2
+  };
+
+  function infixAPostfix(expr) {
+    const salida = [];
+    const pila = [];
+
+    const tokens = expr.match(/([a-zA-Z_]\w*|\d+\.?\d*|\^|\+|\-|\*|\/|\(|\))/g);
+    if (!tokens) throw new Error("Expresión inválida");
+
+    for (let token of tokens) {
+      if (/^\d+\.?\d*$/.test(token)) {
+        salida.push(token);
+      } else if (/^[a-zA-Z_]\w*$/.test(token)) {
+        salida.push(token);
+      } else if (token === '(') {
+        pila.push(token);
+      } else if (token === ')') {
+        while (pila.length && pila[pila.length -1] !== '(') {
+          salida.push(pila.pop());
+        }
+        if (pila.length === 0) throw new Error("Paréntesis desbalanceados");
+        pila.pop();
+      } else if ("^*/+-".includes(token)) {
+        while (
+          pila.length && 
+          pila[pila.length - 1] !== '(' && 
+          ((prioridad[token] < prioridad[pila[pila.length -1]]) ||
+          (prioridad[token] === prioridad[pila[pila.length -1]] && token !== '^'))
+        ) {
+          salida.push(pila.pop());
+        }
+        pila.push(token);
+      } else {
+        throw new Error("Token desconocido: " + token);
+      }
+    }
+
+    while (pila.length) {
+      const op = pila.pop();
+      if (op === '(' || op === ')') throw new Error("Paréntesis desbalanceados");
+      salida.push(op);
+    }
+
+    return salida;
+  }
+
+  function evalPostfix(postfix) {
+    const pila = [];
+
+    for (let token of postfix) {
+      if (/^\d+\.?\d*$/.test(token)) {
+        pila.push(parseFloat(token));
+      } else if (/^[a-zA-Z_]\w*$/.test(token)) {
+        if (!(token in variables)) throw new Error(`Variable no definida: ${token}`);
+        pila.push(variables[token]);
+      } else if ("^*/+-".includes(token)) {
+        if (pila.length < 2) throw new Error("Expresión inválida");
+        const b = pila.pop();
+        const a = pila.pop();
+
+        switch(token) {
+          case '+': pila.push(a + b); break;
+          case '-': pila.push(a - b); break;
+          case '*': pila.push(a * b); break;
+          case '/': pila.push(a / b); break;
+          case '^': pila.push(Math.pow(a, b)); break;
+        }
+      } else {
+        throw new Error("Token desconocido en postfix: " + token);
+      }
+    }
+
+    if (pila.length !== 1) throw new Error("Expresión inválida");
+    return pila[0];
+  }
+
+  function evaluar(expr) {
+    const postfix = infixAPostfix(expr);
+    return evalPostfix(postfix);
+  }
+
+  function ejecutar() {
+    const codigo = document.getElementById('codigo').value;
+    const lineas = codigo.split('\n');
+    let salida = '';
+
+    for(let linea of lineas) {
+      linea = linea.trim();
+      if(!linea) continue;
+
+      if(linea.startsWith('LET ')) {
+        const match = linea.match(/^LET\s+([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+        if(!match) {
+          salida += `Error: declaración inválida "${linea}"\n`;
+          continue;
+        }
+        const nombre = match[1];
+        const expr = match[2];
+        try {
+          variables[nombre] = evaluar(expr);
+        } catch(e) {
+          salida += `Error en LET: ${e.message}\n`;
+        }
+      } else if(linea.startsWith('PRINT ')) {
+        const expr = linea.slice(6).trim();
+        try {
+          const val = evaluar(expr);
+          salida += val + '\n';
+        } catch(e) {
+          salida += `Error en PRINT: ${e.message}\n`;
+        }
+      } else {
+        salida += `Error: línea desconocida "${linea}"\n`;
+      }
+    }
+
+    document.getElementById('salida').textContent = salida || 'No hay salida';
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
